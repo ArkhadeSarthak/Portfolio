@@ -12,7 +12,7 @@ export const Experience: React.FC = () => {
         <SectionHeader
           badge="Career Journey"
           title="Professional Experience"
-          subtitle="A track record of engineering leadership, scalable backend architectures, and high-impact mobile solutions."
+          subtitle="Experience in software development, backend systems, and mobile applications."
         />
 
         {/* Timeline Container */}

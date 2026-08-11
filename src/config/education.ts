@@ -10,13 +10,13 @@ export const educationConfig: EducationItem[] = [
     grade: '8.0 ~ 9.5 GPA',
     courses: [
       'Data Structures & Algorithms',
-      'Database System Concepts',
-      'Software Engineering Principles',
-      'Human-Computer Interaction (HCI)'
+      'Database Management Systems',
+      'Web Development',
+      'Object-Oriented Programming'
     ],
     highlights: [
-      'President of Berkeley Mobile App Developers Club',
-      '1st Place Winner at CalHacks Hackathon'
+      'Developed academic projects using modern programming technologies',
+      'Participated in coding competitions and technical events'
     ]
   },
   {
@@ -27,14 +27,14 @@ export const educationConfig: EducationItem[] = [
     period: '2023 / 2025',
     grade: '87.00% / 76.33%',
     courses: [
-      'Advanced Machine Learning',
-      'Distributed Systems & Cloud Architecture',
-      'Natural Language Processing & Transformers',
-      'Computer Vision & WebGL Rendering'
+      'Mathematics',
+      'Computer Science',
+      'Physics',
+      'Chemistry'
     ],
     highlights: [
-      'Published research paper on Efficient Multi-Agent RAG Orchestration',
-      'Deans Honor List for Academic Distinction'
+      'Strong academic performance in science and mathematics',
+      'Built a strong foundation for higher studies in computer applications'
     ]
   }
 ];

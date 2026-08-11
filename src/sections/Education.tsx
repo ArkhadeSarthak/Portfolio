@@ -11,8 +11,8 @@ export const Education: React.FC = () => {
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         <SectionHeader
           badge="Academic Background"
-          title="Education & Honors"
-          subtitle="Strong academic foundation in computer applications theory, algorithms, and artificial intelligence."
+          title="Education"
+          subtitle="Strong knowledge of computer applications, algorithms, and artificial intelligence."
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">

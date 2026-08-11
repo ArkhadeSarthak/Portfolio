@@ -8,8 +8,8 @@ export const projectsConfig: Project[] = [
     description: 'An AI-powered legal assistance platform designed to make Indian legal information easier to understand and access.',
     longDescription: 'The platform combines conversational AI, legal document retrieval, multilingual interaction, law search, AI-powered explanations, government scheme discovery, document generation, and public-servant information into a unified application.',
     category: 'AI & ML',
-    image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80',
-    demoUrl: 'https://example.com/nexus-ai',
+    image: 'https://res.cloudinary.com/diygyxttl/image/upload/v1786450802/Screenshot_2026-08-11_174848_r8lbdu.png',
+    demoUrl: 'https://janarakshakaifrontend.vercel.app/',
     githubUrl: 'https://gitlab.com/ai-team2026/civilex-ai-frontend',
     techStack: ['React 19', 'FastAPI', 'Vector Database', 'Python', 'Tailwind CSS', 'Gemini API', 'PostgreSQL', 'ChromaDB', 'JWT'],
     features: [

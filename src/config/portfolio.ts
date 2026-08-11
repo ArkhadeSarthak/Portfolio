@@ -12,7 +12,7 @@ export const portfolioConfig = {
   story: 'My development journey spans across React, Flutter, Python, FastAPI, PostgreSQL, and AI/LLM technologies. I enjoy working across the complete application stack — from designing interfaces and building APIs to integrating databases, authentication systems, AI models, and intelligent retrieval systems.',
   careerGoal: "I'm a developer passionate about building modern web, mobile, backend, and AI-powered applications.",
   careerObjective: "I'm a developer passionate about building modern web, mobile, backend, and AI-powered applications.",
-  location: 'Nashik, Maharashtra',
+  location: 'Yeola, Nashik, Maharashtra',
   email: 'arkhadesarthak2477@gmail.com',
   phone: '+91 8080177793',
   website: 'https://github.com/ArkhadeSarthak',

@@ -22,8 +22,8 @@ export const TechStack: React.FC = () => {
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         <SectionHeader
           badge="Ecosystem & Tools"
-          title="Battle-Tested Technology Stack"
-          subtitle="Modern frameworks, AI models, cloud infrastructures, and databases powering high-scale applications."
+          title="My Technology Stack"
+          subtitle="Modern tools, AI, cloud services, and databases for building reliable applications."
         />
 
         {/* Dual Direction Marquees */}

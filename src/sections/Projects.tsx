@@ -25,7 +25,7 @@ export const Projects: React.FC = () => {
         <SectionHeader
           badge="Portfolio Showcase"
           title="Featured Case Studies & Projects"
-          subtitle="Software products engineered with high performance, elegant UI, and robust cloud microservices."
+          subtitle="High-performance software with simple design and reliable cloud services."
         />
 
         {/* Category Filters */}

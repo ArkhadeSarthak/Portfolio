@@ -34,8 +34,8 @@ export const About: React.FC = () => {
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         <SectionHeader
           badge="About Me"
-          title="Crafting Digital Experiences That Matter"
-          subtitle="Combining technical precision with creative vision to solve complex software engineering challenges."
+          title="Building Digital Experiences That Matter"
+          subtitle="Combining technical skills and creativity to solve software engineering challenges."
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">

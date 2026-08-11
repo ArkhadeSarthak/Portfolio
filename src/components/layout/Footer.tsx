@@ -93,11 +93,6 @@ export const Footer: React.FC = () => {
                 </a>
               </li>
               <li>
-                <a href="#services" className="hover:text-blue-400 transition-colors">
-                  Services Offered
-                </a>
-              </li>
-              <li>
                 <a href="#contact" className="hover:text-blue-400 transition-colors">
                   Get in Touch
                 </a>
@@ -121,7 +116,7 @@ export const Footer: React.FC = () => {
         {/* Bottom copyright & Back to Top */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-8 text-xs text-slate-500">
           <div>
-            © {new Date().getFullYear()} {PERSONAL_INFO.name}. Designed with{' '}
+            ©{new Date().getFullYear()} {PERSONAL_INFO.name}. Designed with{' '}
             <Heart className="w-3.5 h-3.5 text-red-500 inline mx-0.5" />
           </div>
 
