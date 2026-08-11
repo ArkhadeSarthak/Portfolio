@@ -15,12 +15,12 @@ import { TechStack } from './sections/TechStack';
 import { Experience } from './sections/Experience';
 import { Education } from './sections/Education';
 import { Projects } from './sections/Projects';
-import { Certifications } from './sections/Certifications';
+// import { Certifications } from './sections/Certifications';
 import { OpenSource } from './sections/OpenSource';
-import { Services } from './sections/Services';
-import { Achievements } from './sections/Achievements';
+// import { Services } from './sections/Services';
+// import { Achievements } from './sections/Achievements';
 import { Process } from './sections/Process';
-import { Testimonials } from './sections/Testimonials';
+// import { Testimonials } from './sections/Testimonials';
 import { Contact } from './sections/Contact';
 
 export const App: React.FC = () => {
