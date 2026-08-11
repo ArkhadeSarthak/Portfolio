@@ -19,8 +19,8 @@ import { Projects } from './sections/Projects';
 import { OpenSource } from './sections/OpenSource';
 // import { Services } from './sections/Services';
 // import { Achievements } from './sections/Achievements';
-import { Process } from './sections/Process';
-// import { Testimonials } from './sections/Testimonials';
+// import { Process } from './sections/Process';
+import { TerminalSection } from './components/terminal/TerminalSection';
 import { Contact } from './sections/Contact';
 
 export const App: React.FC = () => {
@@ -28,6 +28,14 @@ export const App: React.FC = () => {
   useLenis();
 
   const [activeSection, setActiveSection] = useState('hero');
+
+  // Reset scroll position to top (Home) on page load
+  useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+    window.scrollTo(0, 0);
+  }, []);
 
   // Track active section on scroll using Intersection Observer
   useEffect(() => {
@@ -111,10 +119,10 @@ export const App: React.FC = () => {
         {/* <Achievements /> */}
 
         {/* 12 Development Process */}
-        <Process />
+        {/* <Process /> */}
 
-        {/* 13 Testimonials */}
-        {/* <Testimonials /> */}
+        {/* 13 Interactive Terminal */}
+        <TerminalSection />
 
         {/* 14 Contact */}
         <Contact />

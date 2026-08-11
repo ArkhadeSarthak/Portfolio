@@ -16,7 +16,7 @@ const NAV_LINKS = [
   { id: 'techstack', label: 'Tech Stack' },
   { id: 'experience', label: 'Experience' },
   { id: 'projects', label: 'Projects' },
-  { id: 'services', label: 'Services' },
+  { id: 'terminal', label: 'Terminal' },
   { id: 'contact', label: 'Contact' }
 ];
 
