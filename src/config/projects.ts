@@ -41,7 +41,7 @@ export const projectsConfig: Project[] = [
     description: 'A Retrieval-Augmented Generation chatbot designed to answer questions using information retrieved from a custom knowledge base.',
     longDescription: 'The system combines document processing, embeddings, vector search, retrieval, context generation, and LLM responses to produce grounded answers from external knowledge.',
     category: 'AI & ML',
-    image: 'https://res.cloudinary.com/diygyxttl/image/upload/v1786375719/photo-collage.png_hcyuht.png',
+    image: 'https://res.cloudinary.com/diygyxttl/image/upload/v1786462187/Screenshot_2026-08-11_205929_f1x34d.png',
     demoUrl: 'https://example.com/aurora-pay',
     githubUrl: 'https://github.com/ArkhadeSarthak/Personal-AI-ChatBot',
     techStack: ['React', 'FastAPI', 'PostgreSQL', 'ChromaDB/Qdrant', 'LangChain', 'Gemini', 'Python'],
