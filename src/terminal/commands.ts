@@ -300,7 +300,7 @@ Type "github", "linkedin", "instagram", or "email" to open them directly!`
           type: 'success',
           content: 'Preparing resume...\nDownloading resume...\nResume downloaded successfully.'
         };
-      } catch (err) {
+      } catch {
         return {
           type: 'error',
           content: 'Failed to initiate resume download.'

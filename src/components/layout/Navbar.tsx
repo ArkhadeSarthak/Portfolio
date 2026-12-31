@@ -25,16 +25,27 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate }) => 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
+    let rafId = 0;
+
+    const updateScrolled = () => {
+      rafId = 0;
+      const scrolled = window.scrollY > 40;
+      setIsScrolled((prev) => (prev === scrolled ? prev : scrolled));
+    };
+
     const handleScroll = () => {
-      if (window.scrollY > 40) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
+      if (!rafId) {
+        rafId = requestAnimationFrame(updateScrolled);
       }
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    updateScrolled();
+
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', handleScroll);
+    };
   }, []);
 
   const handleLinkClick = (id: string) => {
@@ -110,6 +121,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate }) => 
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           className="lg:hidden p-2.5 rounded-xl glass-panel text-slate-300 hover:text-white"
           aria-label="Toggle Navigation"
+          aria-expanded={mobileMenuOpen}
         >
           {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>

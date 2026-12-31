@@ -77,13 +77,13 @@ export const Skills: React.FC = () => {
                   <p className="text-xs text-slate-400 leading-relaxed mb-4">{skill.description}</p>
                 </div>
 
-                {/* Animated Progress Bar */}
+                {/* Animated Progress Bar (GPU scaleX avoids layout animation) */}
                 <div className="w-full h-2 bg-slate-800/80 rounded-full overflow-hidden border border-white/5">
                   <motion.div
-                    className="h-full bg-gradient-to-r from-blue-600 via-blue-400 to-cyan-300 rounded-full shadow-[0_0_12px_#3b82f6]"
-                    initial={{ width: 0 }}
-                    animate={{ width: `${skill.level}%` }}
-                    transition={{ duration: 1, ease: 'easeOut', delay: 0.2 }}
+                    className="h-full w-full origin-left bg-gradient-to-r from-blue-600 via-blue-400 to-cyan-300 rounded-full shadow-[0_0_12px_#3b82f6]"
+                    initial={{ scaleX: 0 }}
+                    animate={{ scaleX: skill.level / 100 }}
+                    transition={{ duration: 0.9, ease: 'easeOut', delay: 0.15 }}
                   />
                 </div>
               </GlassCard>

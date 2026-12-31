@@ -66,7 +66,7 @@ export const Contact: React.FC = () => {
           'Failed to send message. Please try again or email directly.'
         );
       }
-    } catch (err) {
+    } catch {
       setServerError('Network error. Please check your internet connection and try again.');
     } finally {
       setIsSubmitting(false);
@@ -159,6 +159,7 @@ export const Contact: React.FC = () => {
                     href={PERSONAL_INFO.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label="GitHub"
                     className="p-3 rounded-xl glass-panel text-slate-300 hover:text-white hover:border-blue-500/50 transition-colors"
                   >
                     <GithubIcon className="w-4 h-4" />
@@ -167,6 +168,7 @@ export const Contact: React.FC = () => {
                     href={PERSONAL_INFO.linkedinUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label="LinkedIn"
                     className="p-3 rounded-xl glass-panel text-slate-300 hover:text-white hover:border-blue-500/50 transition-colors"
                   >
                     <LinkedinIcon className="w-4 h-4" />
@@ -175,6 +177,7 @@ export const Contact: React.FC = () => {
                     href={PERSONAL_INFO.instagramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label="Instagram"
                     className="p-3 rounded-xl glass-panel text-slate-300 hover:text-white hover:border-blue-500/50 transition-colors"
                   >
                     <InstagramIcon className="w-4 h-4" />

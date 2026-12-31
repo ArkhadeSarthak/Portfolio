@@ -1,32 +1,70 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { Target, BookOpen, Award, Code } from 'lucide-react';
 import { PERSONAL_INFO, STATISTICS } from '../constants/portfolioData';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { GlassCard } from '../components/ui/GlassCard';
+import { optimizeImageUrl, buildCloudinarySrcSet } from '../utils/imageUtils';
+
+const PROFILE_IMAGE_URL =
+  'https://res.cloudinary.com/diygyxttl/image/upload/v1786078576/Media_uurdls.jpg';
 
 export const About: React.FC = () => {
-  const [counts, setCounts] = useState(STATISTICS.map(() => 0));
+  const [counts, setCounts] = useState<number[]>(() => STATISTICS.map(() => 0));
+  const statsRef = useRef<HTMLDivElement>(null);
+  const hasAnimatedRef = useRef(false);
 
+  // Trigger counter animation only when stats grid enters viewport and clear timer once complete
   useEffect(() => {
-    const duration = 2000;
-    const steps = 50;
-    const intervalTime = duration / steps;
+    const el = statsRef.current;
+    if (!el) return;
 
-    const timer = setInterval(() => {
-      setCounts((prevCounts) =>
-        prevCounts.map((count, index) => {
-          const target = STATISTICS[index].value;
-          const increment = Math.ceil(target / steps);
-          if (count + increment >= target) {
-            return target;
-          }
-          return count + increment;
-        })
-      );
-    }, intervalTime);
+    let timer: number | undefined;
 
-    return () => clearInterval(timer);
+    const startCounters = () => {
+      if (hasAnimatedRef.current) return;
+      hasAnimatedRef.current = true;
+
+      const duration = 1800;
+      const steps = 45;
+      const intervalTime = duration / steps;
+      let currentStep = 0;
+
+      timer = window.setInterval(() => {
+        currentStep += 1;
+        const progress = Math.min(1, currentStep / steps);
+
+        setCounts(
+          STATISTICS.map((stat) => {
+            if (progress >= 1) return stat.value;
+            const raw = stat.value * progress;
+            return Number.isInteger(stat.value) ? Math.round(raw) : Math.round(raw * 10) / 10;
+          })
+        );
+
+        if (progress >= 1 && timer !== undefined) {
+          window.clearInterval(timer);
+          timer = undefined;
+        }
+      }, intervalTime);
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          startCounters();
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.2 }
+    );
+
+    observer.observe(el);
+
+    return () => {
+      observer.disconnect();
+      if (timer !== undefined) window.clearInterval(timer);
+    };
   }, []);
 
   return (
@@ -39,12 +77,18 @@ export const About: React.FC = () => {
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          {/* Left: Professional Photo Placeholder & Card */}
+          {/* Left: Professional Photo Card */}
           <div className="lg:col-span-5 relative">
             <GlassCard className="p-4 border-blue-500/20 shadow-[0_0_50px_rgba(37,99,235,0.15)]">
               <div className="relative w-full h-[400px] sm:h-[480px] rounded-xl overflow-hidden group">
                 <img
-                  src="https://res.cloudinary.com/diygyxttl/image/upload/v1786078576/Media_uurdls.jpg"
+                  src={optimizeImageUrl(PROFILE_IMAGE_URL, 800)}
+                  srcSet={buildCloudinarySrcSet(PROFILE_IMAGE_URL, [480, 720, 960])}
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  width={480}
+                  height={480}
+                  loading="lazy"
+                  decoding="async"
                   alt={PERSONAL_INFO.name}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 filter contrast-[1.05]"
                 />
@@ -98,10 +142,10 @@ export const About: React.FC = () => {
         </div>
 
         {/* Animated Statistics Counter Grid */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 mt-16">
+        <div ref={statsRef} className="grid grid-cols-2 lg:grid-cols-4 gap-6 mt-16">
           {STATISTICS.map((stat, i) => (
             <motion.div
-              key={i}
+              key={stat.label}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}

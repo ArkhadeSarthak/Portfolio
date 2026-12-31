@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { Star, GitFork, Code, ExternalLink, RefreshCw } from 'lucide-react';
 import { GithubIcon } from '../components/ui/SocialIcons';
@@ -22,78 +22,113 @@ export const OpenSource: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [imageLoaded, setImageLoaded] = useState(false);
   const [svgHtml, setSvgHtml] = useState<string>('');
+  const sectionRef = useRef<HTMLElement>(null);
+  const hasFetchedRef = useRef(false);
 
   const githubUrl = 'https://github.com/ArkhadeSarthak';
 
   useEffect(() => {
-    setLoading(true);
-    // Fetch GitHub Profile Stats
-    fetch('https://api.github.com/users/ArkhadeSarthak')
-      .then((res) => res.json())
-      .then((data) => {
-        if (data && data.login) {
-          setStats({
-            public_repos: data.public_repos || 20,
-            followers: data.followers || 0,
-            login: data.login,
-          });
+    const el = sectionRef.current;
+    if (!el) return;
+
+    const controller = new AbortController();
+
+    const loadGitHubData = () => {
+      if (hasFetchedRef.current) return;
+      hasFetchedRef.current = true;
+      setLoading(true);
+
+      // Fetch GitHub Profile Stats
+      fetch('https://api.github.com/users/ArkhadeSarthak', { signal: controller.signal })
+        .then((res) => res.json())
+        .then((data) => {
+          if (data && data.login) {
+            setStats({
+              public_repos: data.public_repos || 20,
+              followers: data.followers || 0,
+              login: data.login,
+            });
+          }
+        })
+        .catch((err) => {
+          if (err?.name !== 'AbortError') {
+            console.warn('Failed to fetch GitHub API profile:', err);
+          }
+        })
+        .finally(() => setLoading(false));
+
+      // Fetch and transform GitHub contribution graph SVG to match dark mode theme colors
+      fetch('https://ghchart.rshah.org/39d353/ArkhadeSarthak', { signal: controller.signal })
+        .then((res) => res.text())
+        .then((svgText) => {
+          try {
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(svgText, 'image/svg+xml');
+
+            const rects = doc.querySelectorAll('rect');
+            rects.forEach((rect) => {
+              const score = rect.getAttribute('data-score');
+              rect.setAttribute('rx', '2');
+              rect.setAttribute('ry', '2');
+
+              if (score === '0') {
+                rect.setAttribute('style', 'fill:#161b22;shape-rendering:geometricPrecision;');
+              } else if (score === '1') {
+                rect.setAttribute('style', 'fill:#0e4429;shape-rendering:geometricPrecision;');
+              } else if (score === '2') {
+                rect.setAttribute('style', 'fill:#006d32;shape-rendering:geometricPrecision;');
+              } else if (score === '3') {
+                rect.setAttribute('style', 'fill:#26a641;shape-rendering:geometricPrecision;');
+              } else if (score === '4') {
+                rect.setAttribute('style', 'fill:#39d353;shape-rendering:geometricPrecision;');
+              }
+            });
+
+            const texts = doc.querySelectorAll('text');
+            texts.forEach((text) => {
+              const currentStyle = text.getAttribute('style') || '';
+              text.setAttribute('style', currentStyle.replace(/fill:#[0-9a-fA-F]+/g, 'fill:#8b949e'));
+            });
+
+            const serializer = new XMLSerializer();
+            setSvgHtml(serializer.serializeToString(doc));
+          } catch (e) {
+            console.warn('Failed to parse SVG:', e);
+            const fallback = svgText
+              .replace(/fill:#EEEEEE/gi, 'fill:#161b22')
+              .replace(/fill:#eee/gi, 'fill:#161b22')
+              .replace(/<rect /g, '<rect rx="2" ry="2" ');
+            setSvgHtml(fallback);
+          }
+        })
+        .catch((err) => {
+          if (err?.name !== 'AbortError') {
+            console.warn('Failed to fetch contribution graph SVG:', err);
+          }
+        })
+        .finally(() => setImageLoaded(true));
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          loadGitHubData();
+          observer.disconnect();
         }
-      })
-      .catch((err) => console.warn('Failed to fetch GitHub API profile:', err))
-      .finally(() => setLoading(false));
+      },
+      { rootMargin: '400px 0px' }
+    );
 
-    // Fetch and transform GitHub contribution graph SVG to match GitHub's native dark mode theme colors
-    fetch('https://ghchart.rshah.org/39d353/ArkhadeSarthak')
-      .then((res) => res.text())
-      .then((svgText) => {
-        try {
-          const parser = new DOMParser();
-          const doc = parser.parseFromString(svgText, 'image/svg+xml');
+    observer.observe(el);
 
-          const rects = doc.querySelectorAll('rect');
-          rects.forEach((rect) => {
-            const score = rect.getAttribute('data-score');
-            rect.setAttribute('rx', '2');
-            rect.setAttribute('ry', '2');
-
-            // Exact GitHub Dark Mode contribution level colors
-            if (score === '0') {
-              rect.setAttribute('style', 'fill:#161b22;shape-rendering:geometricPrecision;');
-            } else if (score === '1') {
-              rect.setAttribute('style', 'fill:#0e4429;shape-rendering:geometricPrecision;');
-            } else if (score === '2') {
-              rect.setAttribute('style', 'fill:#006d32;shape-rendering:geometricPrecision;');
-            } else if (score === '3') {
-              rect.setAttribute('style', 'fill:#26a641;shape-rendering:geometricPrecision;');
-            } else if (score === '4') {
-              rect.setAttribute('style', 'fill:#39d353;shape-rendering:geometricPrecision;');
-            }
-          });
-
-          // Style SVG text labels for month and weekday
-          const texts = doc.querySelectorAll('text');
-          texts.forEach((text) => {
-            const currentStyle = text.getAttribute('style') || '';
-            text.setAttribute('style', currentStyle.replace(/fill:#[0-9a-fA-F]+/g, 'fill:#8b949e'));
-          });
-
-          const serializer = new XMLSerializer();
-          setSvgHtml(serializer.serializeToString(doc));
-        } catch (e) {
-          console.warn('Failed to parse SVG:', e);
-          const fallback = svgText
-            .replace(/fill:#EEEEEE/gi, 'fill:#161b22')
-            .replace(/fill:#eee/gi, 'fill:#161b22')
-            .replace(/<rect /g, '<rect rx="2" ry="2" ');
-          setSvgHtml(fallback);
-        }
-      })
-      .catch((err) => console.warn('Failed to fetch contribution graph SVG:', err))
-      .finally(() => setImageLoaded(true));
+    return () => {
+      observer.disconnect();
+      controller.abort();
+    };
   }, []);
 
   return (
-    <section id="opensource" className="py-24 relative overflow-hidden bg-slate-950/40">
+    <section ref={sectionRef} id="opensource" className="py-24 relative overflow-hidden bg-slate-950/40">
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         <SectionHeader
           badge="Community & Code"
@@ -146,16 +181,20 @@ export const OpenSource: React.FC = () => {
                     className="w-full max-w-4xl h-auto filter drop-shadow-[0_0_12px_rgba(57,211,83,0.2)] flex justify-center [&_svg]:w-full [&_svg]:h-auto transition-opacity duration-500 opacity-100"
                     dangerouslySetInnerHTML={{ __html: svgHtml }}
                   />
-                ) : (
+                ) : hasFetchedRef.current ? (
                   <img
                     src="https://ghchart.rshah.org/39d353/ArkhadeSarthak"
                     alt="ArkhadeSarthak's GitHub Contribution Graph"
+                    loading="lazy"
+                    decoding="async"
+                    width={896}
+                    height={140}
                     className={`w-full max-w-4xl h-auto filter drop-shadow-[0_0_12px_rgba(57,211,83,0.2)] transition-opacity duration-500 ${imageLoaded ? 'opacity-100' : 'opacity-0 absolute'
                       }`}
                     onLoad={() => setImageLoaded(true)}
                     onError={() => setImageLoaded(true)}
                   />
-                )}
+                ) : null}
               </div>
 
               <div className="mt-4 flex items-center justify-between text-[11px] font-mono text-slate-400 border-t border-slate-900 pt-3">

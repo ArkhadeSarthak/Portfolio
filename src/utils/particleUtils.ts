@@ -14,9 +14,9 @@ const COLORS = [
  * Determines responsive particle count based on viewport width
  */
 export function getResponsiveParticleCount(width: number): number {
-  if (width < 640) return 50; // Mobile
-  if (width < 1024) return 95; // Tablet
-  return 160; // Desktop
+  if (width < 640) return 42; // Mobile
+  if (width < 1024) return 80; // Tablet
+  return 125; // Desktop
 }
 
 /**

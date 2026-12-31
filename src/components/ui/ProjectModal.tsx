@@ -4,6 +4,7 @@ import { X, ExternalLink, Layers, Cpu, CheckCircle2, ShieldAlert, Sparkles, Vide
 import { GithubIcon } from './SocialIcons';
 import type { Project } from '../../types';
 import { MagneticButton } from './MagneticButton';
+import { optimizeImageUrl, buildCloudinarySrcSet } from '../../utils/imageUtils';
 
 interface ProjectModalProps {
   project: Project | null;
@@ -87,7 +88,12 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             {/* Banner Image */}
             <div className="relative w-full h-64 md:h-80 rounded-2xl overflow-hidden group border border-slate-700/50">
               <img
-                src={project.image}
+                src={optimizeImageUrl(project.image, 1024)}
+                srcSet={buildCloudinarySrcSet(project.image, [640, 960, 1280])}
+                sizes="(max-width: 1024px) 100vw, 896px"
+                width={896}
+                height={320}
+                decoding="async"
                 alt={project.title}
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
               />

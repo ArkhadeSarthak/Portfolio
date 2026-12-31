@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo, lazy, Suspense, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import { ExternalLink, ArrowRight } from 'lucide-react';
 import { PROJECTS } from '../constants/portfolioData';
@@ -7,17 +7,28 @@ import { GithubIcon } from '../components/ui/SocialIcons';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { GlassCard } from '../components/ui/GlassCard';
 import { MagneticButton } from '../components/ui/MagneticButton';
-import { ProjectModal } from '../components/ui/ProjectModal';
+import { optimizeImageUrl, buildCloudinarySrcSet } from '../utils/imageUtils';
+
+// Lazy-load modal code only when a user opens a case study
+const ProjectModal = lazy(() =>
+  import('../components/ui/ProjectModal').then((m) => ({ default: m.ProjectModal }))
+);
+
+const CATEGORIES = ['All', 'Full Stack', 'Mobile / Flutter', 'AI & ML', 'FastAPI / Cloud'] as const;
 
 export const Projects: React.FC = () => {
-  const [selectedCategory, setSelectedCategory] = useState('All');
+  const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [activeProject, setActiveProject] = useState<Project | null>(null);
 
-  const categories = ['All', 'Full Stack', 'Mobile / Flutter', 'AI & ML', 'FastAPI / Cloud'];
+  const filteredProjects = useMemo(
+    () =>
+      selectedCategory === 'All'
+        ? PROJECTS
+        : PROJECTS.filter((p) => p.category === selectedCategory),
+    [selectedCategory]
+  );
 
-  const filteredProjects = selectedCategory === 'All'
-    ? PROJECTS
-    : PROJECTS.filter((p) => p.category === selectedCategory);
+  const handleCloseModal = useCallback(() => setActiveProject(null), []);
 
   return (
     <section id="projects" className="py-24 relative overflow-hidden bg-slate-950/40">
@@ -30,7 +41,7 @@ export const Projects: React.FC = () => {
 
         {/* Category Filters */}
         <div className="flex flex-wrap justify-center gap-2 mb-12">
-          {categories.map((cat) => (
+          {CATEGORIES.map((cat) => (
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
@@ -59,12 +70,18 @@ export const Projects: React.FC = () => {
                 {/* Image Showcase Container */}
                 <div className="relative w-full h-64 overflow-hidden">
                   <img
-                    src={project.image}
+                    src={optimizeImageUrl(project.image, 800)}
+                    srcSet={buildCloudinarySrcSet(project.image, [480, 720, 1024])}
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    width={640}
+                    height={256}
+                    loading="lazy"
+                    decoding="async"
                     alt={project.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 filter brightness-90 group-hover:brightness-100"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent" />
-                  
+
                   {/* Category Pill */}
                   <span className="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-semibold text-blue-300 bg-slate-950/80 backdrop-blur-md border border-slate-700">
                     {project.category}
@@ -123,7 +140,11 @@ export const Projects: React.FC = () => {
       </div>
 
       {/* Case Study Modal Launcher */}
-      <ProjectModal project={activeProject} onClose={() => setActiveProject(null)} />
+      {activeProject && (
+        <Suspense fallback={null}>
+          <ProjectModal project={activeProject} onClose={handleCloseModal} />
+        </Suspense>
+      )}
     </section>
   );
 };
